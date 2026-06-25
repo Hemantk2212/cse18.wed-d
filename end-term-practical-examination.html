@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Temperature Converter</title>
+    <style>
+        /* CSS Styling Shuru */
+        
+        /* Default margin/padding hatane ke liye */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Body ko style karna taaki form screen ke ekdum center me aaye */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3; /* Halka grey/blue background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Main box jiske andar sab kuch hai */
+        .converter-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px; /* Gol kinare */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* 3D shadow effect */
+            text-align: center;
+            width: 350px;
+        }
+
+        .converter-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .converter-card label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* Input box ki styling */
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        /* Jab input par click karein toh border blue ho jaye */
+        input[type="number"]:focus {
+            border-color: #007bff;
+        }
+
+        /* Button ki styling */
+        button {
+            background-color: #007bff; /* Neela rang */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Mouse hover karne par button thoda dark ho jaye */
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Result dikhane wale text ki styling */
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #28a745; /* Success ke liye hara rang */
+            min-height: 25px;
+        }
+
+        /* Agar error ho toh lal rang dikhaye */
+        .error {
+            color: #dc3545 !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-card">
+        <h2>Temperature Converter</h2>
+        
+        <label for="celsiusInput">Enter Celsius (°C):</label>
+        <input type="number" id="celsiusInput" placeholder="E.g., 25">
+        
+        <button onclick="convertTemp()">Convert to Fahrenheit</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function convertTemp() {
+            let celsius = document.getElementById("celsiusInput").value;
+            let resultElement = document.getElementById("result");
+            
+            // Purani error class hatane ke liye (agar ho toh)
+            resultElement.classList.remove("error");
+
+            // Agar box khali hai
+            if (celsius === "") {
+                resultElement.innerHTML = "Please enter a valid number!";
+                resultElement.classList.add("error"); // CSS class add kardi jisse rang lal ho jayega
+                return;
+            }
+
+            // Calculation
+            let fahrenheit = (Number(celsius) * 9/5) + 32;
+
+            // Result display karna (toFixed(2) decimal ke baad 2 numbers tak roktata hai)
+            resultElement.innerHTML = celsius + " °C = " + fahrenheit.toFixed(2) + " °F";
+        }
+    </script>
+
+</body>
+</html>
